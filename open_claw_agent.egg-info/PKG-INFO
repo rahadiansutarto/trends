@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: open-claw-agent
+Version: 0.1.0
+Summary: A decoupled, linear Python agent pipeline.
+Requires-Python: >=3.10
+Requires-Dist: instructor
+Requires-Dist: openai
+Requires-Dist: playwright
+Requires-Dist: playwright-stealth
+Requires-Dist: pydantic
+Requires-Dist: python-dotenv

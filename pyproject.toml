@@ -1,0 +1,27 @@
+[project]
+name = "open-claw-agent"
+version = "0.1.0"
+description = "A decoupled, linear Python agent pipeline."
+requires-python = ">=3.10"
+dependencies = [
+    "instructor",
+    "openai",
+    "playwright",
+    "playwright-stealth",
+    "pydantic",
+    "python-dotenv",
+    "pytrends",
+    "pyyaml",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "core",
+    "core.analysis",
+    "core.ingestion",
+    "core.storage",
+]

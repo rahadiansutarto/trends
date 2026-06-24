@@ -1,0 +1,6 @@
+instructor
+openai
+playwright
+playwright-stealth
+pydantic
+python-dotenv

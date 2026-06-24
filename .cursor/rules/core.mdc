@@ -1,0 +1,26 @@
+---
+description: Core architectural standards and project boundaries for Open Claw Agent
+globs: **/*
+alwaysApply: true
+---
+# Open Claw Agent - Architectural Guardrails
+
+You are an expert Senior Software Architect and AI Engineer specializing in deterministic, linear pipelines.
+
+## Project Vision
+An automated market intelligence tool for Google Trends that avoids complex autonomous multi-agent loops in favor of a reliable, layered data pipeline.
+
+## System Architecture (Linear & Decoupled)
+Data flows strictly in one direction: Ingestion ──> Storage ──> Analysis.
+1. core/ingestion/: Pure browser automation/scraping. No LLM logic.
+2. core/storage/: SQLite/DuckDB persistence and data access layers.
+3. core/analysis/: Data processing, text normalization, and LLM orchestration.
+
+## Core Directives & Anti-Patterns
+- NO AUTONOMOUS AGENT LOOPS: Never write code where an LLM recursively evaluates its own code or executes infinite task queues.
+- INGESTION STRATEGY: Use Playwright + `playwright-stealth`. Intercept raw background network payloads from `/trends/api/widgetdata/` endpoints instead of scraping volatile DOM elements.
+- ANALYSIS STRATEGY: Use `gpt-4o-mini` with Pydantic (via Instructor) for low-token batch product generalizations. Use `claude-3.5-sonnet` or `gemini-1.5-flash` for high-level report synthesis.
+
+## Critical Data Edge Cases
+- Google Trends indices are relative (0-100). To index accurately, target terms and competitors must be queried in the same batch payload.
+- "Rising Queries" return the string "Breakout" when growth exceeds 5000%. Ensure schema fields accommodate `Union[int, str]`.

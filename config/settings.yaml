@@ -1,0 +1,13 @@
+# Google Trends category IDs used for geo-specific tracking.
+# Reference: https://trends.google.com/trends/explore (cat= URL parameter)
+categories:
+  - id: 44
+    label: "Fashion & Beauty"
+  - id: 71
+    label: "Food & Beverage"
+  - id: 18
+    label: "Shopping"
+
+# Google Trends timeframe string passed to the date= URL parameter.
+# Examples: "today 3-m", "today 12-m", "now 7-d", "2024-01-01 2024-12-31"
+default_timeframe: "today 3-m"
