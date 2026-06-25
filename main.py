@@ -28,7 +28,7 @@ from core.analysis.categorizer import detect_category
 from core.analysis.generalizer import generalize_products
 from core.analysis.signal_detector import TrendSignals, detect_signals
 from core.analysis.strategist import StrategyReport, generate_strategy
-from core.ingestion.pytrends_fetcher import fetch_trends
+from core.ingestion.serpapi_fetcher import fetch_trends
 from core.storage.store import save_results
 
 
@@ -105,8 +105,6 @@ async def run(args: argparse.Namespace) -> None:
         )
     except RuntimeError as exc:
         print(f"\n  ✗  {exc}")
-        print("     Google rate-limits repeated requests. Wait 60–120 seconds before trying again.")
-        print("     Running many queries back-to-back will always trigger this.")
         sys.exit(1)
     print(f"      Timeseries points: {sum(len(r.default.timeline_data) for r in timeseries_responses)}  "
           f"Related queries: {'yes' if related_response else 'no'}")
@@ -172,10 +170,10 @@ async def run(args: argparse.Namespace) -> None:
     else:
         print("  (no data yet)")
 
-    # ── Print Timeseries CSV ─────────────────────────────────────────────
-    ts_csv = _ROOT / "data" / "timeseries.csv"
+    # ── Print Interest Over Time CSV ─────────────────────────────────────
+    ts_csv = _ROOT / "data" / "interest_over_time.csv"
     print(f"\n{'═' * 72}")
-    print(f"  TIMESERIES  →  {ts_csv}")
+    print(f"  INTEREST OVER TIME  →  {ts_csv}")
     print(f"{'═' * 72}")
     if ts_csv.exists() and ts_csv.stat().st_size > 0:
         lines = ts_csv.read_text(encoding="utf-8").strip().splitlines()
